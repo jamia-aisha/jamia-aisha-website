@@ -1,30 +1,1180 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جامعہ عائشہ للبنین والبنات</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>جامعہ عائشہ للبنین والبنات | تعلیم القرآن و السنہ</title>
+    <meta name="description" content="جامعہ عائشہ للبنین والبنات - خواتین کے لیے دینی و عصری تعلیم کا بہترین ادارہ" />
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgo=">
+    
+    <!-- ===== PREMIUM FONTS ===== -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    
     <style>
+        /* ================================================================
+           ROOT VARIABLES - Premium Islamic Color Palette
+        ================================================================ */
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8D5A3;
+            --gold-dark: #A8892E;
+            --gold-gradient: linear-gradient(135deg, #C9A84C 0%, #E8D5A3 40%, #C9A84C 80%, #A8892E 100%);
+            --navy: #0A1628;
+            --navy-light: #1A2A4A;
+            --navy-gradient: linear-gradient(145deg, #0A1628 0%, #1A2A4A 60%, #0D1F3C 100%);
+            --cream: #FFF8E7;
+            --sand: #F5EDE0;
+            --ruby: #8B1A1A;
+            --ruby-light: #A52A2A;
+            --ruby-gradient: linear-gradient(135deg, #8B1A1A, #A52A2A);
+            --text-dark: #1A1A2E;
+            --shadow-sm: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 40px rgba(0,0,0,0.12);
+            --shadow-lg: 0 16px 60px rgba(0,0,0,0.18);
+            --shadow-gold: 0 8px 35px rgba(201,168,76,0.35);
+            --shadow-navy: 0 8px 35px rgba(10,22,40,0.3);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f5f0eb; direction: rtl; padding: 20px; }
-        .container { max-width: 1100px; margin: 0 auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-        h1 { color: #0A1628; text-align: center; border-bottom: 3px solid #C9A84C; padding-bottom: 15px; }
-        .subtitle { text-align: center; color: #666; font-size: 18px; margin: 15px 0 30px; }
-        iframe { width: 100%; height: 600px; border: none; border-radius: 12px; }
-        .footer { text-align: center; margin-top: 30px; color: #aaa; font-size: 14px; border-top: 1px solid #eee; padding-top: 20px; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            direction: rtl;
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; }
+
+        /* ================================================================
+           PRELOADER
+        ================================================================ */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        #preloader .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(201,168,76,0.1);
+            border-top: 4px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ================================================================
+           SCROLLBAR
+        ================================================================ */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+
+        /* ================================================================
+           TOP BAR - Premium
+        ================================================================ */
+        .top-bar {
+            background: var(--navy);
+            color: var(--gold-light);
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--gold);
+            position: relative;
+            z-index: 10;
+        }
+        .top-bar .date-info { display: flex; gap: 20px; flex-wrap: wrap; }
+        .top-bar .date-info span { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+        .top-bar .date-info i { color: var(--gold); }
+        .top-bar .social-icons a {
+            color: var(--gold-light);
+            margin: 0 8px;
+            transition: var(--transition);
+            font-size: 16px;
+            display: inline-block;
+        }
+        .top-bar .social-icons a:hover {
+            color: var(--gold);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        /* ================================================================
+           MAIN HEADER - Premium Glass Effect
+        ================================================================ */
+        .main-header {
+            background: var(--navy-gradient);
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 3px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 40px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        .main-header .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .main-header .logo .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--navy);
+            box-shadow: var(--shadow-gold);
+            animation: pulseGold 3s infinite;
+        }
+        @keyframes pulseGold {
+            0%, 100% { transform: scale(1); box-shadow: var(--shadow-gold); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 45px rgba(201,168,76,0.5); }
+        }
+        .main-header .logo h1 {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-shadow: 0 2px 20px rgba(201,168,76,0.15);
+        }
+        .main-header .logo p {
+            font-size: 13px;
+            color: var(--gold-light);
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+        .main-header .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .main-header .admin-btn {
+            background: var(--gold-gradient);
+            color: var(--navy);
+            padding: 12px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Noto Nastaliq Urdu', sans-serif;
+            transition: var(--transition);
+            box-shadow: var(--shadow-gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .main-header .admin-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .main-header .admin-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 45px rgba(201,168,76,0.5);
+        }
+        .main-header .admin-btn:hover::before { opacity: 1; }
+
+        /* ================================================================
+           NAVIGATION - Premium
+        ================================================================ */
+        .navbar {
+            background: var(--navy-light);
+            padding: 0 20px;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: inset 0 2px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+        }
+        .navbar ul li { padding: 10px 4px; }
+        .navbar ul li a {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 22px;
+            border-radius: 30px;
+            transition: var(--transition);
+            display: block;
+            position: relative;
+        }
+        .navbar ul li a:hover {
+            background: rgba(201,168,76,0.15);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+        .navbar ul li a.active {
+            background: rgba(201,168,76,0.2);
+            color: var(--gold);
+            box-shadow: 0 2px 15px rgba(201,168,76,0.15);
+        }
+        .navbar ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 30px;
+            height: 3px;
+            background: var(--gold-gradient);
+            border-radius: 10px;
+        }
+
+        /* ================================================================
+           HERO SECTION - Premium with Particles Effect
+        ================================================================ */
+        .hero {
+            background: var(--navy-gradient);
+            padding: 120px 30px 90px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.05) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.03) 0%, transparent 60%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(2%, 2%) scale(1.1); }
+        }
+        .hero .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .hero .particles span {
+            position: absolute;
+            display: block;
+            width: 6px;
+            height: 6px;
+            background: rgba(201,168,76,0.15);
+            border-radius: 50%;
+            animation: floatParticle 15s infinite linear;
+        }
+        .hero .particles span:nth-child(1) { top: 10%; left: 10%; animation-duration: 12s; }
+        .hero .particles span:nth-child(2) { top: 20%; left: 80%; animation-duration: 18s; animation-delay: 2s; }
+        .hero .particles span:nth-child(3) { top: 60%; left: 15%; animation-duration: 14s; animation-delay: 4s; }
+        .hero .particles span:nth-child(4) { top: 70%; left: 70%; animation-duration: 16s; animation-delay: 1s; }
+        .hero .particles span:nth-child(5) { top: 40%; left: 40%; animation-duration: 20s; animation-delay: 3s; }
+        .hero .particles span:nth-child(6) { top: 85%; left: 30%; animation-duration: 13s; animation-delay: 5s; }
+        .hero .particles span:nth-child(7) { top: 5%; left: 50%; animation-duration: 17s; animation-delay: 2.5s; }
+        .hero .particles span:nth-child(8) { top: 50%; left: 90%; animation-duration: 15s; animation-delay: 3.5s; }
+        .hero .particles span:nth-child(9) { top: 30%; left: 25%; animation-duration: 19s; animation-delay: 1.5s; }
+        .hero .particles span:nth-child(10) { top: 75%; left: 55%; animation-duration: 11s; animation-delay: 4.5s; }
+        @keyframes floatParticle {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        .hero .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+        .hero .quran-verse {
+            font-family: 'Amiri', serif;
+            font-size: 38px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            opacity: 0.95;
+            text-shadow: 0 2px 30px rgba(201,168,76,0.2);
+            animation: fadeInDown 1s ease;
+        }
+        .hero .quran-verse::before {
+            content: '﴿';
+            font-size: 28px;
+            color: var(--gold-light);
+            opacity: 0.6;
+            margin-left: 12px;
+        }
+        .hero .quran-verse::after {
+            content: '﴾';
+            font-size: 28px;
+            color: var(--gold-light);
+            opacity: 0.6;
+            margin-right: 12px;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 16px;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 30px rgba(201,168,76,0.15);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .hero h1::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: var(--gold-gradient);
+            margin: 16px auto 0;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(201,168,76,0.4);
+        }
+        .hero p {
+            font-size: 22px;
+            max-width: 800px;
+            margin: 24px auto 36px;
+            color: var(--gold-light);
+            line-height: 2.4;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        .hero .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        .hero .btn-primary {
+            background: var(--gold-gradient);
+            color: var(--navy);
+            padding: 18px 52px;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Noto Nastaliq Urdu', sans-serif;
+            transition: var(--transition);
+            box-shadow: var(--shadow-gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .hero .btn-primary:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 16px 50px rgba(201,168,76,0.5);
+        }
+        .hero .btn-primary:hover::before { opacity: 1; }
+        .hero .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 18px 52px;
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Noto Nastaliq Urdu', sans-serif;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero .btn-secondary:hover {
+            background: rgba(201,168,76,0.12);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(201,168,76,0.15);
+            border-color: var(--gold-light);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================================================================
+           SECTION TITLE - Premium
+        ================================================================ */
+        .section-title {
+            text-align: center;
+            padding: 50px 0 12px;
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--navy);
+            position: relative;
+        }
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gold-gradient);
+            margin: 0 auto 12px;
+            border-radius: 10px;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 4px;
+            background: var(--gold-gradient);
+            margin: 8px auto 0;
+            border-radius: 10px;
+            opacity: 0.5;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        /* ================================================================
+           CARDS - Premium Glass Morphism
+        ================================================================ */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 32px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(201,168,76,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold-gradient);
+        }
+        .card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(201,168,76,0.3);
+        }
+        .card .icon {
+            font-size: 52px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .card h3 {
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .card p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* ================================================================
+           STATISTICS - Premium with Counter Animation
+        ================================================================ */
+        .stats-section {
+            background: var(--navy-gradient);
+            padding: 80px 20px;
+            margin: 30px 0;
+            border-top: 3px solid var(--gold);
+            border-bottom: 3px solid var(--gold);
+            position: relative;
+        }
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold-gradient);
+            opacity: 0.5;
+        }
+        .stats-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold-gradient);
+            opacity: 0.5;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .stats-grid .stat-item {
+            padding: 16px;
+            transition: var(--transition);
+        }
+        .stats-grid .stat-item:hover { transform: translateY(-4px); }
+        .stats-grid .num {
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            display: block;
+            text-shadow: 0 2px 30px rgba(201,168,76,0.2);
+        }
+        .stats-grid .label {
+            font-size: 17px;
+            color: var(--gold-light);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+        .stats-grid .icon { 
+            font-size: 32px; 
+            color: var(--gold-light); 
+            opacity: 0.6; 
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* ================================================================
+           SEARCH SECTION - Public (Sirf Limited Info)
+        ================================================================ */
+        .search-section {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 48px 36px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            margin: 30px 0;
+            text-align: center;
+            border: 1px solid rgba(201,168,76,0.1);
+            transition: var(--transition);
+        }
+        .search-section:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(201,168,76,0.2);
+        }
+        .search-section .search-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 16px 0;
+        }
+        .search-section input {
+            padding: 16px 28px;
+            width: 60%;
+            max-width: 480px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 18px;
+            font-family: 'Noto Nastaliq Urdu', sans-serif;
+            text-align: center;
+            transition: var(--transition);
+            background: var(--cream);
+            box-shadow: var(--shadow-sm);
+        }
+        .search-section input:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 6px rgba(201,168,76,0.15);
+        }
+        .search-section button {
+            padding: 16px 44px;
+            background: var(--gold-gradient);
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Noto Nastaliq Urdu', sans-serif;
+            color: var(--navy);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-gold);
+        }
+        .search-section button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 45px rgba(201,168,76,0.4);
+        }
+        .search-result {
+            margin-top: 30px;
+            display: none;
+        }
+        .search-result .result-card {
+            background: var(--sand);
+            padding: 32px 40px;
+            border-radius: var(--radius);
+            border-right: 8px solid var(--gold);
+            text-align: right;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease;
+        }
+        .search-result .result-card::before {
+            content: '📜';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 60px;
+            opacity: 0.06;
+        }
+        .search-result .result-card p {
+            margin: 8px 0;
+            font-size: 19px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(0,0,0,0.06);
+            padding: 6px 0;
+        }
+        .search-result .result-card .label {
+            font-weight: 700;
+            color: var(--navy);
+        }
+        .search-result .result-card .value {
+            color: #333;
+            font-weight: 500;
+        }
+        .search-result .no-result {
+            color: var(--ruby);
+            font-size: 18px;
+            text-align: center;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        /* ================================================================
+           CONTACT - Premium
+        ================================================================ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin: 20px 0;
+        }
+        .contact-item {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 28px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(201,168,76,0.08);
+        }
+        .contact-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(201,168,76,0.2);
+        }
+        .contact-item i {
+            font-size: 36px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .contact-item h4 {
+            margin: 8px 0;
+            color: var(--navy);
+            font-weight: 700;
+        }
+        .contact-item p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* ================================================================
+           FOOTER - Premium
+        ================================================================ */
+        .footer {
+            background: var(--navy);
+            color: var(--gold-light);
+            padding: 60px 24px 30px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 3px solid var(--gold);
+            position: relative;
+        }
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold-gradient);
+            opacity: 0.5;
+        }
+        .footer h3 {
+            color: var(--gold);
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .footer p {
+            margin: 4px 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .footer .social-links {
+            margin: 20px 0;
+        }
+        .footer .social-links a {
+            color: var(--gold-light);
+            margin: 0 14px;
+            font-size: 26px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .footer .social-links a:hover {
+            color: var(--gold);
+            transform: translateY(-6px) scale(1.1);
+        }
+        .footer .copyright {
+            font-size: 14px;
+            color: #888;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 20px;
+        }
+
+        /* ================================================================
+           RESPONSIVE
+        ================================================================ */
+        @media (max-width: 992px) {
+            .main-header { flex-direction: column; text-align: center; padding: 14px 16px; }
+            .main-header .logo h1 { font-size: 22px; }
+            .main-header .header-actions { margin-top: 12px; }
+            .hero { padding: 80px 16px 60px; min-height: auto; }
+            .hero h1 { font-size: 38px; }
+            .hero .quran-verse { font-size: 28px; }
+            .hero p { font-size: 18px; }
+            .section-title { font-size: 30px; }
+        }
+        @media (max-width: 768px) {
+            .top-bar { flex-direction: column; text-align: center; font-size: 12px; gap: 6px; }
+            .top-bar .date-info { justify-content: center; }
+            .navbar ul li { padding: 6px 2px; }
+            .navbar ul li a { font-size: 14px; padding: 6px 14px; }
+            .hero .btn-primary, .hero .btn-secondary { padding: 14px 32px; font-size: 16px; }
+            .search-section input { width: 90%; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .search-result .result-card { padding: 20px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer h3 { font-size: 22px; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid .num { font-size: 36px; }
+            .main-header .logo .logo-icon { width: 44px; height: 44px; font-size: 22px; }
+            .main-header .logo h1 { font-size: 18px; }
+            .hero h1 { font-size: 28px; }
+            .hero .quran-verse { font-size: 22px; }
+            .section-title { font-size: 24px; }
+            .search-result .result-card p { font-size: 16px; flex-direction: column; text-align: center; }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🏫 جامعہ عائشہ للبنین والبنات</h1>
-        <p class="subtitle">تعلیم القرآن و السنہ · فروغ دین و دنیا</p>
-        
-        <!-- Yeh iframe Google Sheet ka data dikhayega -->
-        <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSq6Q7bQnVSm6tdKsEqWO6mUSR0vGxZiq-AI2_MXWdDkq4-iZ_Zyd8eUTfe1QEHDnCkn7fcs4zff6NT/pubhtml
-        
-        <div class="footer">
-            © 2026 جامعہ عائشہ للبنین والبنات · جملہ حقوق محفوظ ہیں
+
+<!-- ================================================================
+     PRELOADER
+================================================================ -->
+<div id="preloader">
+    <div class="loader"></div>
+</div>
+
+<!-- ================================================================
+     TOP BAR
+================================================================ -->
+<div class="top-bar">
+    <div class="date-info">
+        <span><i class="fas fa-calendar-alt"></i> <span id="englishDate"></span></span>
+        <span><i class="fas fa-moon"></i> <span id="hijriDate"></span></span>
+        <span><i class="fas fa-clock"></i> <span id="liveTime"></span></span>
+    </div>
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+</div>
+
+<!-- ================================================================
+     MAIN HEADER
+================================================================ -->
+<header class="main-header">
+    <div class="logo">
+        <div class="logo-icon"><i class="fas fa-school"></i></div>
+        <div>
+            <h1>جامعہ عائشہ للبنین والبنات</h1>
+            <p>تعلیم القرآن و السنہ · فروغ دین و دنیا</p>
         </div>
     </div>
+    <div class="header-actions">
+        <a href="YOUR_API_URL_HERE" target="_blank" class="admin-btn">
+            <i class="fas fa-lock"></i> انتظامیہ
+        </a>
+    </div>
+</header>
+
+<!-- ================================================================
+     NAVIGATION
+================================================================ -->
+<nav class="navbar">
+    <ul>
+        <li><a href="#" class="active">صفحہ اول</a></li>
+        <li><a href="#about">تعارف</a></li>
+        <li><a href="#courses">نظام تعلیم</a></li>
+        <li><a href="#results">تلاش</a></li>
+        <li><a href="#contact">رابطہ</a></li>
+    </ul>
+</nav>
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section class="hero">
+    <div class="particles">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-content">
+        <div class="quran-verse">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</div>
+        <h1>خوش آمدید</h1>
+        <p>
+            جامعہ عائشہ للبنین والبنات میں آپ کا استقبال ہے۔ یہاں ہم طالبات کو دینی و عصری تعلیم فراہم کرتے ہیں تاکہ وہ معاشرے میں اپنا بہترین کردار ادا کر سکیں۔
+        </p>
+        <div class="btn-group">
+            <a href="#results" class="btn-primary"><i class="fas fa-search"></i> طالب علم تلاش کریں</a>
+            <a href="#contact" class="btn-secondary"><i class="fas fa-phone"></i> رابطہ کریں</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     ABOUT
+================================================================ -->
+<div class="container" id="about">
+    <h2 class="section-title">🌟 ہمارے بارے میں</h2>
+    <p class="section-subtitle">دین و دنیا کی کامیابی کے لیے اعلیٰ تعلیم</p>
+    <div class="grid-3">
+        <div class="card">
+            <span class="icon"><i class="fas fa-book-open"></i></span>
+            <h3>دینی تعلیم</h3>
+            <p>قرآن و حدیث کی تعلیم کے ساتھ ساتھ فقہ و اصول کی مکمل تربیت</p>
+        </div>
+        <div class="card">
+            <span class="icon"><i class="fas fa-laptop"></i></span>
+            <h3>عصری علوم</h3>
+            <p>کمپیوٹر، انگریزی اور جدید علوم کی تعلیم بھی فراہم کی جاتی ہے</p>
+        </div>
+        <div class="card">
+            <span class="icon"><i class="fas fa-chalkboard-teacher"></i></span>
+            <h3>ماہر اساتذہ</h3>
+            <p>تمام اساتذہ اعلیٰ تعلیم یافتہ اور تجربہ کار ہیں</p>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================
+     STATISTICS
+================================================================ -->
+<section class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span class="icon"><i class="fas fa-user-graduate"></i></span>
+            <span class="num" id="totalStudents">0</span>
+            <span class="label">کل طالبات</span>
+        </div>
+        <div class="stat-item">
+            <span class="icon"><i class="fas fa-chalkboard-teacher"></i></span>
+            <span class="num">15+</span>
+            <span class="label">اساتذہ</span>
+        </div>
+        <div class="stat-item">
+            <span class="icon"><i class="fas fa-book"></i></span>
+            <span class="num">8</span>
+            <span class="label">دورانیے</span>
+        </div>
+        <div class="stat-item">
+            <span class="icon"><i class="fas fa-trophy"></i></span>
+            <span class="num">20+</span>
+            <span class="label">سال خدمات</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     COURSES
+================================================================ -->
+<div class="container" id="courses">
+    <h2 class="section-title">📚 نظام تعلیم</h2>
+    <p class="section-subtitle">ہمارے تعلیمی پروگرامز</p>
+    <div class="grid-3">
+        <div class="card">
+            <span class="icon"><i class="fas fa-quran"></i></span>
+            <h3>حفظ القرآن</h3>
+            <p>تلاوت، تجوید اور مکمل حفظ کے ساتھ ساتھ ترجمہ و تفسیر</p>
+        </div>
+        <div class="card">
+            <span class="icon"><i class="fas fa-graduation-cap"></i></span>
+            <h3>درس نظامی</h3>
+            <p>فقہ، حدیث، اصول اور دیگر اسلامی علوم کی مکمل تعلیم</p>
+        </div>
+        <div class="card">
+            <span class="icon"><i class="fas fa-children"></i></span>
+            <h3>ناظرہ</h3>
+            <p>قرآن پاک کی صحیح تلاوت اور قاعدہ کی تعلیم</p>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================
+     SEARCH SECTION - Public (Sirf Limited Info)
+================================================================ -->
+<div class="container" id="results">
+    <h2 class="section-title">🔍 طالب علم تلاش کریں</h2>
+    <p class="section-subtitle">رجسٹریشن نمبر یا نام سے تلاش کریں</p>
+    <div class="search-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="مثال: 2026-001 یا عائشہ" onkeypress="if(event.key==='Enter') searchStudent()">
+            <button onclick="searchStudent()"><i class="fas fa-search"></i> تلاش کریں</button>
+        </div>
+        <div id="resultDisplay" class="search-result"></div>
+    </div>
+</div>
+
+<!-- ================================================================
+     CONTACT
+================================================================ -->
+<div class="container" id="contact">
+    <h2 class="section-title">📞 رابطہ کریں</h2>
+    <div class="contact-grid">
+        <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <h4>پتہ</h4>
+            <p>شہر، ضلع، صوبہ، پاکستان</p>
+        </div>
+        <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <h4>فون</h4>
+            <p>0300-0000000</p>
+        </div>
+        <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <h4>ای میل</h4>
+            <p>info@jamiaaisha.edu.pk</p>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="footer">
+    <h3>🏫 جامعہ عائشہ للبنین والبنات</h3>
+    <p>تعلیم القرآن و السنہ · فروغ دین و دنیا</p>
+    <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p>📞 0300-0000000 | ✉️ info@jamiaaisha.edu.pk</p>
+    <div class="copyright">
+        © 2026 جامعہ عائشہ للبنین والبنات · جملہ حقوق محفوظ ہیں
+    </div>
+</footer>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+    // ================================================================
+    // CONFIG - YAHAN APNA WEB APP URL DAALEIN
+    // ================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbzHSbZ_Ba5G9EeJ60CKUYQGYXSc_9MMV_hx8wej9KhflxkxOMGBrYT_Q06nXurw7dJ2/exec"; // 👈 Yahan apna Web App URL paste karein
+
+    // ================================================================
+    // PRELOADER
+    // ================================================================
+    window.addEventListener('load', function() {
+        document.getElementById('preloader').classList.add('hidden');
+    });
+
+    // ================================================================
+    // DATE & TIME
+    // ================================================================
+    function updateDateTime() {
+        var now = new Date();
+        document.getElementById('englishDate').textContent = now.toLocaleDateString('en-US', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+        document.getElementById('liveTime').textContent = now.toLocaleTimeString('en-US', {
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+        document.getElementById('hijriDate').textContent = '15 شعبان 1446 ہجری';
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // ================================================================
+    // SEARCH STUDENT
+    // ================================================================
+    function searchStudent() {
+        var query = document.getElementById('searchInput').value.trim();
+        if (!query) {
+            alert('براہ کرم رجسٹریشن نمبر یا نام درج کریں');
+            return;
+        }
+
+        var display = document.getElementById('resultDisplay');
+        display.style.display = 'block';
+        display.innerHTML = '<p style="text-align:center;">⏳ تلاش ہو رہی ہے...</p>';
+
+        fetch(API_URL + '?action=getStudents')
+            .then(function(response) {
+                if (!response.ok) throw new Error('Network error: ' + response.status);
+                return response.json();
+            })
+            .then(function(students) {
+                var student = students.find(function(s) {
+                    return s.Registration_No === query ||
+                           (s.Student_Name && s.Student_Name.toLowerCase().includes(query.toLowerCase()));
+                });
+
+                if (student) {
+                    display.innerHTML = `
+                        <div class="result-card">
+                            <p><span class="label">رجسٹریشن نمبر:</span> <span class="value">${student.Registration_No || '-'}</span></p>
+                            <p><span class="label">طالب علم کا نام:</span> <span class="value">${student.Student_Name || '-'}</span></p>
+                            <p><span class="label">والد کا نام:</span> <span class="value">${student.Father_Name || '-'}</span></p>
+                            <p><span class="label">کلاس:</span> <span class="value">${student.Class || '-'}</span></p>
+                            <p><span class="label">پروگرام:</span> <span class="value">${student.Programme || '-'}</span></p>
+                        </div>
+                    `;
+                } else {
+                    display.innerHTML = `<p class="no-result">❌ کوئی طالب علم نہیں ملا</p>`;
+                }
+            })
+            .catch(function(error) {
+                display.innerHTML = `<p class="no-result">❌ ڈیٹا لوڈ نہیں ہو سکا: ${error.message}</p>`;
+                console.error('Error:', error);
+            });
+    }
+
+    // ================================================================
+    // LOAD TOTAL STUDENTS COUNT
+    // ================================================================
+    function loadTotalStudents() {
+        fetch(API_URL + '?action=getStudents')
+            .then(function(response) {
+                if (!response.ok) throw new Error('Network error: ' + response.status);
+                return response.json();
+            })
+            .then(function(students) {
+                document.getElementById('totalStudents').textContent = students ? students.length : 0;
+            })
+            .catch(function(error) {
+                document.getElementById('totalStudents').textContent = '?';
+                console.error('Error:', error);
+            });
+    }
+
+    window.onload = loadTotalStudents;
+</script>
 </body>
 </html>
